@@ -1,6 +1,6 @@
-# HueFound — K-Means Color Palette Extractor
+# HueFound: K-Means Color Palette Extractor
 
-Upload an image in the browser to extract its five dominant colors with percentages, RGB, and HEX values. The Flask backend uses Pillow, NumPy, and scikit-learn K-Means; the frontend is plain HTML/CSS/JavaScript.
+Upload an image in the browser to extract its five dominant colors with percentages, RGB, and HEX values. The Flask backend uses Pillow, NumPy, and scikit-learn K-Means; the frontend is plain HTML/CSS/JavaScript with GSAP for animation. There is no build step: GSAP and the Archivo font are included in `static/`.
 
 ## Deploy to Render (public URL)
 
@@ -27,6 +27,12 @@ Visit http://127.0.0.1:5000.
 ## API
 
 `POST /api/analyze` with multipart form field `image`. Returns a JSON object containing `colors` (`hex`, `rgb`, `percentage`). File types: JPEG, PNG, WEBP, GIF, BMP. Max upload: 10 MB.
+
+## Frontend
+
+- `templates/index.html`, `static/css/style.css`, `static/js/app.js`
+- Pictures over 1600 px on their longest side, over 10 MB, or in a format the server does not accept (but the browser can open) are converted to a smaller JPEG in the browser before upload.
+- The three sample palettes in `app.js` were made with `extract_palette()`. If you change the model, regenerate them.
 
 ## Image processing
 
