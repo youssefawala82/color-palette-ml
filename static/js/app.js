@@ -58,7 +58,7 @@
     const depth = l < 12 ? 'Very dark' : l < 36 ? 'Dark' : l > 86 ? 'Very light' : l > 68 ? 'Light' : '';
     let hue;
     if (chroma < 14) hue = 'grey';
-    else if (h < 14 || h >= 345) hue = l > 72 ? 'pink' : 'red';
+    else if (h < 18 || h >= 345) hue = l > 72 ? 'pink' : 'red';
     else if (h < 45) hue = l > 55 && chroma < 100 ? 'beige' : l < 42 || chroma < 70 ? 'brown' : 'orange';
     else if (h < 68) hue = l < 42 ? 'olive' : 'yellow';
     else if (h < 160) hue = 'green';
